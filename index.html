@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Museo UI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Inter Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #0f1a14;
+      padding: 24px;
+      color: #1c1c1c;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 22px;
+      background: rgba(17,29,23,0.9);
+      border-radius: 28px;
+      border: 2px solid rgba(255,255,255,0.06);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.02) inset;
+      margin-bottom: 28px;
+    }
+
+    .nav-left,
+    .nav-right {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .pill {
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.02);
+      color: #efe3cf;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.25) inset;
+    }
+
+    .pill.active {
+      background: rgba(255,255,255,0.06);
+      color: #efe3cf;
+      transform: translateY(-1px);
+      box-shadow: none;
+    }
+
+    .pill.outline {
+      background: transparent;
+      border: 2px solid rgba(255,255,255,0.12);
+      padding: 10px 26px;
+    }
+
+    .pill:hover {
+      background: #ffffff;
+      color: #0f1a14;
+      transform: scale(1.03);
+    }
+
+    .pill.outline:hover {
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    /* ================= LAYOUT ================= */
+    .layout {
+      display: grid;
+      grid-template-columns: 1.2fr 2fr;
+      gap: 24px;
+    }
+
+    .right {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    /* ================= CARD BASE ================= */
+    .card {
+      border-radius: 28px;
+      padding: 24px;
+      background: #efe3cf;
+      transition: 0.4s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.15);
+    }
+
+    .olive { background: #9a9474; }
+    .brown { background: #a17257; }
+    .beige { background: #d8c7b2; }
+
+    /* ================= TAG ================= */
+    .tag {
+      border: 1px solid #000;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    /* ================= TEXT ================= */
+    h2 {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 26px;
+      margin: 12px 0;
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ================= IMAGE ZOOM ================= */
+    .img-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      margin: 16px 0;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .card:hover .img-box img {
+      transform: scale(1.15);
+    }
+
+    .img-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.12);
+      opacity: 0;
+      transition: 0.4s;
+    }
+
+    .card:hover .img-box::after {
+      opacity: 1;
+    }
+
+    /* ================= WIDE CARD ================= */
+    .wide {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .wide .text {
+      max-width: 60%;
+    }
+
+    .wide img {
+      width: 260px;
+      border-radius: 18px;
+    }
+
+    /* ================= HOVER UNDERLINE ================= */
+    .hover-underline {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .hover-underline::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 3px;
+      background: #2b1e14;
+      transition: width 0.3s ease;
+    }
+
+    .hover-underline:hover::after {
+      width: 100%;
+    }
+
+    /* three-dot control for small actions */
+    .dots {
+      position: absolute;
+      top: 28px;
+      right: 22px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(58,42,32,0.95);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.18) inset;
+    }
+
+    /* ================= META ================= */
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      border-top: 1px solid #000;
+      padding-top: 8px;
+      margin-top: 12px;
+    }
+
+    /* ================= CTA ================= */
+    .cta {
+      margin-top: 18px;
+      font-size: 13px;
+      text-decoration: underline;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .wide {
+        flex-direction: column;
+      }
+
+      .wide .text {
+        max-width: 100%;
+      }
+
+      .bottom {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="pill active">Museo Sans</div>
+      <div class="pill">Collections</div>
+      <div class="pill">Our Mission</div>
+      <div class="pill">Events</div>
+    </div>
+    <div class="nav-right">
+      <div class="pill outline">Contact Now</div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="layout">
+
+    <!-- LEFT CARD -->
+    <section class="card">
+      <span class="tag">CONGREVE STREET</span>
+      <h2>Birmingham <u>Museums.</u></h2>
+
+      <div class="img-box">
+        <img src="images/img1.jpeg" alt="">
+      </div>
+
+      <div class="cta">GET STARTED →</div>
+    </section>
+
+    <!-- RIGHT -->
+    <section class="right">
+
+      <!-- TOP WIDE -->
+      <div class="card wide olive">
+        <div class="text">
+          <span class="tag">EUROPEANA</span>
+          <h2>A Woman Slicing <u>Bread.</u></h2>
+          <p>
+            DATE: 1800. INSTITUTION: RIJKSMUSEUM.  
+            PROVIDER: RIJKSMUSEUM. COUNTRY: NETHERLANDS.  
+            PUBLIC DOMAIN.
+          </p>
+          <div class="cta">GET STARTED →</div>
+        </div>
+
+        <div class="img-box">
+          <img src="images/img2.jfif" alt="">
+        </div>
+      </div>
+
+      <!-- BOTTOM -->
+      <div class="bottom">
+
+        <div class="card brown">
+          <div class="img-box">
+            <img src="images/img3.jfif" alt="">
+          </div>
+
+          <h3 class="hover-underline">Portrait   ...</h3> 
+          <p>Portrait of Maritge Claesdr Vooght. Date: 1639.</p>
+          <div class="cta">GET STARTED →</div>
+        </div>
+
+        <div class="card beige">
+          <span class="tag">EUROPEANA</span>
+          <h3>Vintage <u>Painting.</u></h3>
+          <p>Portrait of a man. Date: 1648.</p>
+
+          <div class="meta">
+            <span>PUBLIC DOMAIN</span>
+            <span>NETHERLANDS</span>
+          </div>
+
+          <div class="cta">GET STARTED →</div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
